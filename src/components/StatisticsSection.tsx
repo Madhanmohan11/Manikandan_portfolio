@@ -1,29 +1,43 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { Crown, Layers, Users, Sparkles } from 'lucide-react';
+import { statisticsConfig, type StatItemConfig } from '../data/portfolio';
 
-interface StatItem {
-  target: number;
-  suffix: string;
-  label: string;
-}
+const renderStatIcon = (icon: StatItemConfig['icon']) => {
+  const cls = 'w-5 h-5 stroke-[1.9] shrink-0';
+  switch (icon) {
+    case 'experience':
+      return <Crown className={cls} />;
+    case 'projects':
+      return <Layers className={cls} />;
+    case 'clients':
+      return <Users className={cls} />;
+    case 'industries':
+      return <Sparkles className={cls} />;
+  }
+};
 
-const stats: StatItem[] = [
-  { target: 3, suffix: '', label: 'Years Experience' },
-  { target: 1000, suffix: '+', label: 'Projects' },
-  { target: 150, suffix: '+', label: 'Clients' },
-];
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const AnimatedNumber: React.FC<{ target: number; suffix: string; inView: boolean }> = ({
+const AnimatedStatNumber: React.FC<{ target: number; suffix?: string; active: boolean }> = ({
   target,
-  suffix,
-  inView,
+  suffix = '',
+  active,
 }) => {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(active ? target : 0);
+  const [finished, setFinished] = useState(active && prefersReducedMotion());
 
   useEffect(() => {
-    if (!inView) return;
+    if (!active) return;
+
+    if (prefersReducedMotion()) {
+      setCount(target);
+      setFinished(true);
+      return;
+    }
+
     let frameId: number;
-    const duration = 1100;
+    const duration = 1500;
     const start = performance.now();
 
     const step = (now: number) => {
@@ -32,54 +46,99 @@ const AnimatedNumber: React.FC<{ target: number; suffix: string; inView: boolean
       setCount(Math.round(target * eased));
       if (progress < 1) {
         frameId = requestAnimationFrame(step);
+      } else {
+        setFinished(true);
       }
     };
 
     frameId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frameId);
-  }, [inView, target]);
+  }, [active, target]);
 
   return (
     <span>
-      {inView ? count : target}
-      {suffix}
+      {count.toLocaleString()}
+      {finished ? suffix : null}
     </span>
   );
 };
 
 export const StatisticsSection: React.FC = () => {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const [inView, setInView] = useState(false);
+
+  // Mark that JS actually ran — CSS only hides the pre-animation start state
+  // once this class is present, so the bar stays visible if script fails.
+  useEffect(() => {
+    document.documentElement.classList.add('js');
+  }, []);
+
+  // Trigger once via IntersectionObserver at ~30% visibility.
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.3 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Scroll parallax: card drifts up slightly as the page scrolls.
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    const el = cardRef.current;
+    if (!el) return;
+
+    let ticking = false;
+    const apply = () => {
+      ticking = false;
+      const y = window.scrollY;
+      const translate = Math.max(-14, -y * 0.03);
+      el.style.transform = `translateY(${translate}px)`;
+    };
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(apply);
+    };
+
+    apply();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <section className="bg-white border-y border-[#F0F1F3]">
-      <div
-        ref={ref}
-        className="max-w-[1280px] mx-auto px-6 md:px-12 lg:px-16 py-8 md:py-10"
-      >
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.45 }}
-          className="grid grid-cols-1 sm:grid-cols-3 items-center divide-y sm:divide-y-0 sm:divide-x divide-[#D1D5DB]"
-        >
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="flex flex-col items-center justify-center py-4 sm:py-2 px-6 text-center"
-            >
-              <div className="text-[36px] sm:text-[42px] lg:text-[46px] font-bold leading-none tracking-tight text-black">
-                <AnimatedNumber target={stat.target} suffix={stat.suffix} inView={inView} />
+    <section aria-label="Portfolio Statistics" className="relative pb-4 sm:pb-6">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div ref={cardRef} className={`hero-stats-card ${inView ? 'in' : ''}`}>
+          <div className="hero-stats-sweep" aria-hidden="true" />
+          <div className="hero-stats-grid">
+            {statisticsConfig.map((stat) => (
+              <div key={stat.id} className="hero-stats-item">
+                <div className="hero-stats-icon">{renderStatIcon(stat.icon)}</div>
+                <div className="min-w-0">
+                  <div className="hero-stats-number">
+                    {typeof stat.target === 'number' ? (
+                      <AnimatedStatNumber target={stat.target} suffix={stat.suffix} active={inView} />
+                    ) : (
+                      <span>{stat.textValue}</span>
+                    )}
+                  </div>
+                  <div className="hero-stats-label truncate">{stat.label}</div>
+                </div>
               </div>
-              <div className="mt-2 text-[15px] sm:text-[16px] font-light italic text-[#6B7280] tracking-wide">
-                {stat.label}
-              </div>
-            </div>
-          ))}
-        </motion.div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
 };
-

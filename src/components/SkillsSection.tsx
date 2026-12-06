@@ -1,222 +1,127 @@
 import React from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { Briefcase, Sparkles, CheckCircle2 } from 'lucide-react';
 import { motion } from 'framer-motion';
-import aiIconImg from '../assets/skill-ai-icon.png';
-import canvaHandImg from '../assets/skill-canva-hand.png';
-import aiRobotImg from '../assets/skill-ai-robot.png';
+import { AfterEffectsBadge, AiToolsBadge } from './BrandMark';
+import {
+  designToolsConfig,
+  aiToolsConfig,
+  softSkillsConfig,
+  type ToolItem,
+} from '../data/portfolio';
 
-const softSkills = [
-  'Creative Thinking',
-  'Problem-Solving',
-  'Teamwork & Collaboration',
-  'Adaptability',
-  'AI Video Editing',
-  'Communication',
-  'Attention to Detail',
-  'Time Management',
-];
+const ToolCard: React.FC<{ tool: ToolItem; index: number; compact?: boolean }> = ({
+  tool,
+  index,
+  compact = false,
+}) => (
+  <motion.div
+    initial={{ opacity: 0, y: 12 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.2 }}
+    transition={{ duration: 0.35, delay: Math.min(index * 0.035, 0.25) }}
+    whileHover={{ y: -4 }}
+    title={`${tool.name} — ${tool.role}`}
+    className={`group flex flex-col items-center text-center rounded-[18px] bg-[#13131d] border border-white/10 ${
+      compact ? 'px-2 py-3.5' : 'px-3 py-4'
+    } shadow-[0_6px_18px_rgba(0,0,0,0.2)] hover:border-[#ff4f6e]/40 hover:shadow-[0_14px_28px_rgba(255,79,110,0.1)] transition-all duration-200`}
+  >
+    <div
+      className={`${
+        compact ? 'w-11 h-11 rounded-[12px] p-1 mb-2' : 'w-12 h-12 rounded-[14px] p-1.5 mb-2.5'
+      } bg-white/5 border border-white/10 flex items-center justify-center group-hover:scale-105 group-hover:rotate-3 transition-transform duration-200`}
+    >
+      {tool.badgeType === 'after-effects' ? (
+        <AfterEffectsBadge className={compact ? 'w-8 h-8' : 'w-9 h-9'} />
+      ) : tool.badgeType === 'ai-tools' ? (
+        <AiToolsBadge className={compact ? 'w-8 h-8' : 'w-9 h-9'} />
+      ) : (
+        <img
+          src={tool.icon}
+          alt={tool.name}
+          loading="lazy"
+          decoding="async"
+          className={`${compact ? 'w-8 h-8' : 'w-9 h-9'} rounded-[10px] object-contain`}
+        />
+      )}
+    </div>
+    <div className="text-[12px] font-bold text-[#F6F4FA] leading-tight truncate w-full">
+      {tool.shortName}
+    </div>
+    {!compact && <div className="text-[10.5px] text-[#A7A4BA] mt-0.5 truncate w-full">{tool.role}</div>}
+  </motion.div>
+);
 
 export const SkillsSection: React.FC = () => {
   return (
-    <section id="skills" className="w-full overflow-hidden">
-      {/* 03 / Soft skills (Black Band) */}
-      <div className="relative bg-black text-white py-12 lg:py-16 overflow-hidden">
-        {/* Decorative background watermark */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none select-none absolute left-4 lg:left-10 bottom-0 translate-y-4 text-[140px] sm:text-[185px] lg:text-[225px] font-black italic leading-[0.8] text-[#141414]"
-        >
-          Soft
-        </div>
-
-        <div className="relative z-10 max-w-[1280px] mx-auto px-6 md:px-12 lg:px-16">
-          <h2 className="text-[20px] sm:text-[22px] font-normal text-white mb-9">
-            03 / <span className="ml-1">Soft skills</span>
-          </h2>
-
+    <section id="skills" className="relative py-12 sm:py-16 bg-[#090910]">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
+        {/* Top Row: Heading Left + Design Toolkit Grid Right */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.45 }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 pl-0 sm:pl-6 lg:pl-12"
+            className="lg:col-span-3"
           >
-            {softSkills.map((skill) => (
-              <div key={skill} className="flex items-center gap-3">
-                <CheckCircle2 className="w-5 h-5 text-neutral-300 stroke-[1.3] shrink-0" />
-                <span className="text-[16px] lg:text-[18px] font-light tracking-wide text-white/95">
-                  {skill}
-                </span>
-              </div>
-            ))}
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold bg-[#ff4f6e]/15 text-[#ff8a3d] border border-[#ff4f6e]/30 mb-3.5">
+              <Briefcase className="w-3.5 h-3.5 stroke-[2]" />
+              <span>My Toolkit</span>
+            </span>
+
+            <h2 className="text-heading-lg font-bold text-[#F6F4FA] tracking-tight">
+              Skills &amp;
+              <br className="hidden lg:inline" /> Creative Tools
+            </h2>
+
+            <p className="mt-3 text-[14px] leading-[1.6] text-[#A7A4BA]">
+              The tools and skills I use to turn ideas into impactful visuals.
+            </p>
           </motion.div>
-        </div>
-      </div>
 
-      {/* Technical Skills (White Section) */}
-      <div className="relative bg-white py-14 lg:py-16 overflow-hidden">
-        <div className="max-w-[1280px] mx-auto px-6 md:px-12 lg:px-16">
-          <h3 className="text-[19px] sm:text-[21px] font-normal text-[#4B5563] mb-10">
-            Technical skills
-          </h3>
-
-          {/* Row 1: Adobe Illustrator */}
-          <div className="relative grid grid-cols-1 lg:grid-cols-12 items-center gap-8 pb-12 lg:pb-16">
-            {/* Left Copy */}
-            <motion.div
-              initial={{ opacity: 0, x: -16 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.45 }}
-              className="lg:col-span-5 lg:pr-8 lg:border-r lg:border-[#D1D5DB] py-2"
-            >
-              <h4 className="text-[16px] font-bold italic underline underline-offset-4 decoration-[1.5px] text-black mb-3">
-                Adobe Illustrator
-              </h4>
-              <ul className="space-y-2.5 text-[15px] leading-[1.6] text-[#6B7280] font-light italic list-disc pl-5">
-                <li>
-                  I create professional{' '}
-                  <strong className="font-medium italic text-black">
-                    vector graphics, brochures, business cards, social media creatives, and
-                    large-format banners
-                  </strong>{' '}
-                  optimized for high-quality printing
-                </li>
-                <li>
-                  I focus on precision, visual consistency, and impactful brand storytelling
-                  across print and digital media.
-                </li>
-              </ul>
-            </motion.div>
-
-            {/* Right Visual (Ai icon + Tech watermark) */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.45 }}
-              className="lg:col-span-7 relative flex items-center justify-center min-h-[210px]"
-            >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none select-none absolute right-0 lg:-right-6 bottom-0 text-[120px] sm:text-[160px] lg:text-[190px] font-black italic leading-[0.8] text-[#F1F3F5]"
-              >
-                Tech
-              </div>
-              <img
-                src={aiIconImg}
-                alt="Adobe Illustrator"
-                className="relative z-10 w-[145px] sm:w-[165px] h-auto object-contain drop-shadow-md"
-              />
-            </motion.div>
-          </div>
-
-          {/* Row 2: Adobe XD & Canva */}
-          <div className="relative grid grid-cols-1 lg:grid-cols-12 items-center gap-8 pt-4">
-            {/* Left Copy */}
-            <motion.div
-              initial={{ opacity: 0, x: -16 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.45 }}
-              className="lg:col-span-5 lg:pr-8 lg:border-r lg:border-[#D1D5DB] py-2"
-            >
-              <h4 className="text-[16px] font-bold italic underline underline-offset-4 decoration-[1.5px] text-black mb-3">
-                Adobe XD &amp; Canva
-              </h4>
-              <p className="text-[15px] leading-[1.6] text-[#6B7280] font-light italic mb-2.5">
-                Adobe XD, focusing on usability, visual consistency, and seamless user
-                experiences.
-              </p>
-              <ul className="space-y-2 text-[15px] leading-[1.6] text-[#6B7280] font-light italic list-disc pl-5">
-                <li>
-                  I create{' '}
-                  <strong className="font-medium italic text-black">
-                    interactive prototypes, wireframes, and user flows to visualize concepts, solve
-                    design challenges, and bring digital experiences
-                  </strong>{' '}
-                  to life.
-                </li>
-              </ul>
-            </motion.div>
-
-            {/* Right Visual (Hand holding Canva + Tech watermark) */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.5 }}
-              className="lg:col-span-7 relative flex items-end justify-center lg:justify-end min-h-[240px]"
-            >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none select-none absolute right-0 lg:-right-6 bottom-2 text-[120px] sm:text-[160px] lg:text-[190px] font-black italic leading-[0.8] text-[#F1F3F5]"
-              >
-                Tech
-              </div>
-              <img
-                src={canvaHandImg}
-                alt="Canva Design Tool"
-                className="relative z-10 w-full max-w-[560px] h-auto object-contain"
-              />
-            </motion.div>
+          {/* Creative & Design Suite Cards */}
+          <div className="lg:col-span-9">
+            <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2.5">
+              {designToolsConfig.map((tool, idx) => (
+                <ToolCard key={tool.id} tool={tool} index={idx} compact />
+              ))}
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* AI Tools (Light Gray Section) */}
-      <div className="relative bg-[#F5F6F8] pt-12 lg:pt-14 pb-0 overflow-hidden">
-        <div className="max-w-[1280px] mx-auto px-6 md:px-12 lg:px-16">
-          <h3 className="text-[20px] sm:text-[22px] font-normal text-black mb-6">AI Tools</h3>
+        {/* AI Creative Stack & Core Soft Skills */}
+        <div className="mt-8 pt-8 border-t border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* AI Tools */}
+          <div className="lg:col-span-8">
+            <div className="flex items-center gap-2 mb-3.5">
+              <Sparkles className="w-4 h-4 text-[#ff8a3d] stroke-[2]" />
+              <h3 className="text-[13px] font-bold uppercase tracking-wider text-[#F6F4FA]">
+                AI Engines in My Daily Stack
+              </h3>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+              {aiToolsConfig.map((tool, idx) => (
+                <ToolCard key={tool.id} tool={tool} index={idx} />
+              ))}
+            </div>
+          </div>
 
-          <div className="relative grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
-            {/* Left Visual: Robotic hand + AI watermark */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.5 }}
-              className="lg:col-span-7 relative flex items-end justify-start min-h-[260px] lg:min-h-[300px]"
-            >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none select-none absolute left-0 bottom-8 text-[150px] sm:text-[200px] lg:text-[230px] font-black italic leading-[0.8] text-[#E9ECEF]"
-              >
-                AI
-              </div>
-              <img
-                src={aiRobotImg}
-                alt="AI Tools Creative Workflow"
-                className="relative z-10 w-full max-w-[540px] h-auto object-contain"
-              />
-            </motion.div>
-
-            {/* Right Copy with thin left vertical divider */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.5 }}
-              className="lg:col-span-5 lg:border-l lg:border-[#D1D5DB] lg:pl-10 pb-12 lg:py-8"
-            >
-              <p className="text-[15px] sm:text-[16px] leading-[1.6] text-[#6B7280] font-light italic mb-2">
-                <span className="font-normal italic text-[#1F2937]">and storytelling</span> to bring
-                innovative ideas to life.
-              </p>
-              <ul className="space-y-2 text-[15px] sm:text-[16px] leading-[1.6] text-[#6B7280] font-light italic list-disc pl-5">
-                <li>
-                  I leverage AI to create visual concepts,{' '}
-                  <span className="font-normal italic text-[#1F2937]">
-                    develop engaging stories, streamline workflows, and enhance creativity across
-                    design, branding, and digital content creation.
-                  </span>
-                </li>
-              </ul>
-            </motion.div>
+          {/* Core Strengths / Soft Skills */}
+          <div className="lg:col-span-4 bg-[#13131d] border border-white/10 rounded-[20px] p-5">
+            <h3 className="text-[13px] font-bold uppercase tracking-wider text-[#F6F4FA] mb-3.5">
+              Soft Skills
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2.5">
+              {softSkillsConfig.map((skill) => (
+                <div key={skill} className="flex items-center gap-2 text-[13px] font-medium text-[#F6F4FA]">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#ff8a3d] stroke-[2.2] shrink-0" />
+                  <span className="truncate">{skill}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
     </section>
   );
 };
-
