@@ -29,6 +29,8 @@ export interface ProjectItem {
   links?: ProjectLink[];
   /** True when no real image could be downloaded/confirmed — show a neutral placeholder card. */
   needsImage?: boolean;
+  /** 'cover' crops to fill (only safe for UI mockups with no text); defaults to 'contain' so nothing is ever cropped. */
+  coverFit?: 'contain' | 'cover';
   /** True when the only known URL for this project is unconfirmed/shared with another project. */
   linkComingSoon?: boolean;
 }

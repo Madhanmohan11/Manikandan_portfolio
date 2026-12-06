@@ -313,3 +313,182 @@ html.lenis body {
     border-radius: 13px;
   }
 }
+
+/* ==========================================================================
+   Project Detail Modal
+   ========================================================================== */
+
+.project-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: rgba(5, 5, 10, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 24px;
+}
+
+.project-modal-panel {
+  position: relative;
+  width: min(1100px, 100%);
+  max-height: calc(100dvh - 48px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #090910;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.85);
+}
+
+.project-modal-header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: #090910;
+}
+
+.project-modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-top: 16px;
+  padding: 24px 28px 32px;
+}
+
+/* Thin, gradient-thumbed scrollbar for the modal body only */
+.project-modal-body {
+  scrollbar-width: thin;
+  scrollbar-color: #ff6a7a transparent;
+}
+.project-modal-body::-webkit-scrollbar {
+  width: 8px;
+}
+.project-modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+.project-modal-body::-webkit-scrollbar-thumb {
+  background-image: var(--gradient-accent);
+  border-radius: 999px;
+}
+
+.project-cover-panel {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #13131d;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.project-cover-panel > div,
+.project-cover-panel img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.project-cover-panel img {
+  object-fit: contain;
+}
+.project-cover-panel img.object-cover {
+  object-fit: cover;
+}
+
+.project-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+
+.project-gallery-item {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #13131d;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: zoom-in;
+}
+
+.project-gallery-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Skeleton shimmer shown behind images until they finish loading */
+.img-skeleton {
+  background: linear-gradient(100deg, #13131d 30%, #1b1b29 50%, #13131d 70%);
+  background-size: 200% 100%;
+  animation: imgSkeletonShimmer 1.4s ease-in-out infinite;
+}
+@keyframes imgSkeletonShimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .project-modal-panel {
+    width: 100%;
+  }
+  .project-modal-header,
+  .project-modal-body {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+@media (max-width: 639px) {
+  .project-modal-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+  .project-modal-panel {
+    width: 100%;
+    max-height: 100dvh;
+    border-radius: 20px 20px 0 0;
+  }
+  .project-modal-header {
+    padding: 14px;
+  }
+  .project-modal-body {
+    padding: 16px 14px calc(24px + env(safe-area-inset-bottom));
+  }
+  .project-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Lightbox for gallery images */
+.project-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 5, 10, 0.92);
+  padding: 24px;
+}
+
+.project-lightbox-image-wrap {
+  max-width: 100%;
+  max-height: 100%;
+  overflow: auto;
+  touch-action: pinch-zoom;
+}
+
+.project-lightbox-image-wrap img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
