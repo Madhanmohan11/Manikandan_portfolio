@@ -1,150 +1,137 @@
-import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
-import { motion } from 'framer-motion';
-import aboutPortrait from '../assets/about-portrait.png';
+import React, { useState } from 'react';
+import { ArrowUpRight, CheckCircle2, ChevronUp, Download } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import workstationAbout from '../assets/workstation-about.webp';
+import { BrandMark } from './BrandMark';
+import { aboutConfig, profileConfig } from '../data/portfolio';
+import { downloadCV } from '../lib/cv';
 
 export const AboutSection: React.FC = () => {
-  const handleDownloadCV = () => {
-    // Triggers a clean downloadable CV summary file; replace with public/Manikandaprabhu_N_CV.pdf when available.
-    const cvContent = [
-      'MANIKANDAPRABHU N',
-      'AI Graphic Designer | UI/UX Designer | AI Video Editor',
-      '',
-      'CONTACT',
-      'Email: manikandan.uiux@gmail.com',
-      'Phone / WhatsApp: +91 93455 10110',
-      '',
-      'EXPERIENCE',
-      '1. AI Graphic Designer — LeadSense Media India Pvt. Ltd. (September 2026 - Present)',
-      '   - Creating AI-powered visual creatives for digital marketing campaigns.',
-      '   - Generating innovative concepts using AI image and video tools.',
-      '   - Designing promotional creatives, social media posts, and branding materials.',
-      '   - Integrating AI tools into creative workflows to improve design efficiency.',
-      '   - Combining traditional graphic design skills with AI-generated visuals.',
-      '',
-      '2. UI/UX & Graphic Designer — DLK Technologies Pvt. Ltd. (May 2024 - August 2026 | 2 Years 4 Months)',
-      '   - Designed creative graphics for digital and print platforms.',
-      '   - Created social media posts, marketing creatives, and promotional designs.',
-      '   - Worked on branding, layout design, and visual communication.',
-      '   - Translated business requirements into attractive visual concepts.',
-      '',
-      'SKILLS',
-      'Technical: Adobe Illustrator, Adobe XD, Canva, Figma, AI Tools',
-      'Soft Skills: Creative Thinking, Problem-Solving, Teamwork & Collaboration, Adaptability, AI Video Editing, Communication, Attention to Detail, Time Management',
-    ].join('\n');
-
-    const blob = new Blob([cvContent], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'Manikandaprabhu_N_CV.txt';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-  };
+  const [expanded, setExpanded] = useState(false);
 
   return (
-    <section id="about" className="relative bg-white overflow-hidden pt-12 pb-16 lg:pt-14 lg:pb-20">
-      <div className="max-w-[1280px] mx-auto px-6 md:px-12 lg:px-16 relative">
-        {/* Section Indicator */}
-        <div className="text-[17px] sm:text-[19px] font-normal text-[#6B7280] mb-6">
-          <span className="text-[#6B7280]">02 /</span>{' '}
-          <span className="text-[#4B5563]">About us</span>
-        </div>
-
-        {/* Large Faded Background Typography */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none select-none absolute right-2 bottom-0 translate-y-2 text-[130px] sm:text-[180px] lg:text-[245px] font-black italic leading-[0.82] tracking-tight text-[#F1F3F5] z-0"
+    <section id="about" className="relative py-8 sm:py-12">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55 }}
+          className="relative overflow-hidden rounded-[28px] sm:rounded-[34px] bg-[#13131d] text-white p-6 sm:p-10 lg:p-12 border border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.4)]"
         >
-          About
-        </div>
-
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          {/* Left Column */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-7 pr-0 lg:pr-8"
+          {/* Subtle Ambient Glow & Background Monogram */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-28 -right-20 w-[380px] h-[380px] rounded-full bg-[radial-gradient(circle,rgba(255,79,110,0.18)_0%,transparent_70%)]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute right-6 top-10 lg:right-12 lg:top-12 opacity-90"
           >
-            <h2 className="text-[32px] sm:text-[36px] lg:text-[40px] font-normal tracking-tight text-black leading-tight">
-              Manikandaprabhu N
-            </h2>
+            <BrandMark variant="watermark" className="w-[150px] h-[120px] sm:w-[210px] sm:h-[170px]" />
+          </div>
 
-            <p className="text-[15px] sm:text-[16px] font-bold italic text-black mt-1">
-              AI Graphic Designer | UI/UX Designer | AI Video Editor
-            </p>
-
-            <div className="mt-6 space-y-1 text-[15px] sm:text-[16px] font-light italic leading-[1.6] text-[#6B7280]">
-              <p>
-                <strong className="font-bold italic text-black">
-                  Hello! I&apos;m Manikandaprabhu,
-                </strong>{' '}
-                a passionate and creative individual who enjoys exploring new ideas and turning
-                them into engaging visual experiences. I believe that good design is more than just
-                aesthetics—it is about communicating a message, solving problems, and creating a
-                connection with people.
-              </p>
-              <p>
-                I enjoy learning new skills, experimenting with creative concepts, and continuously
-                improving my abilities. My goal is to create work that combines creativity,
-                purpose, and simplicity.
-              </p>
-            </div>
-
-            <div className="mt-7">
-              <h3 className="text-[15px] sm:text-[16px] font-bold italic underline underline-offset-4 decoration-[1.5px] text-black">
-                My Design Philosophy
-              </h3>
-              <div className="mt-2 space-y-1 text-[15px] sm:text-[16px] font-light italic leading-[1.6] text-[#6B7280]">
-                <p>
-                  I believe that great design should be simple, meaningful, and user-focused. Every
-                  design has a purpose, and my approach is to understand that purpose before
-                  bringing an idea to life.
-                </p>
-                <p>
-                  I focus on balancing creativity with functionality, ensuring that every element
-                  contributes to a clear and engaging experience.
-                </p>
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-11 items-center">
+            {/* Left Column: Workstation Image */}
+            <div className="lg:col-span-5">
+              <div className="relative overflow-hidden rounded-[20px] sm:rounded-[24px] border border-white/10 shadow-[0_18px_40px_rgba(0,0,0,0.4)] bg-[#0d0d14]">
+                <img
+                  src={workstationAbout}
+                  alt="Creative design workstation with monitor displaying M monogram"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full aspect-[16/11] object-cover object-center"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10 rounded-[inherit]"
+                />
               </div>
             </div>
 
-            <div className="mt-8">
-              <motion.button
-                type="button"
-                onClick={handleDownloadCV}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="inline-flex items-center gap-2 bg-black text-white rounded-full px-7 py-3 text-[14px] sm:text-[15px] font-normal hover:bg-neutral-800 transition-colors cursor-pointer"
-              >
-                <span>Download CV</span>
-                <ArrowUpRight className="w-4 h-4 stroke-[1.75]" />
-              </motion.button>
-            </div>
-          </motion.div>
+            {/* Right Column: Bio + Capabilities + Signature */}
+            <div className="lg:col-span-7">
+              {/* Eyebrow Pill */}
+              <span className="inline-flex items-center px-3.5 py-1 rounded-full text-[12px] font-semibold bg-[#ff4f6e]/15 text-[#ff8a3d] border border-[#ff4f6e]/30 mb-4">
+                {aboutConfig.eyebrow}
+              </span>
 
-          {/* Right Column - Profile Portrait */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.55 }}
-            className="lg:col-span-5 flex justify-center lg:justify-end"
-          >
-            <div className="relative w-full max-w-[445px]">
-              <img
-                src={aboutPortrait}
-                alt="Manikandaprabhu N Portrait"
-                className="w-full h-auto object-contain select-none"
-              />
+              <h2 className="text-heading-lg font-bold text-white tracking-tight">
+                {aboutConfig.heading}
+              </h2>
+
+              <p className="mt-4 text-[14px] sm:text-[15.5px] leading-[1.7] text-white/75 max-w-[620px]">
+                {aboutConfig.bioParagraph}
+              </p>
+
+              {/* Capabilities 2x2 Grid */}
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {aboutConfig.capabilities.map((capability) => (
+                  <div key={capability} className="flex items-center gap-2.5 text-[13.5px] sm:text-[14px] font-medium text-white/90">
+                    <CheckCircle2 className="w-4 h-4 text-[#ff8a3d] stroke-[2] shrink-0" />
+                    <span>{capability}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Expandable Philosophy Drawer */}
+              <AnimatePresence>
+                {expanded && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="overflow-hidden"
+                  >
+                    <div className="mt-6 pt-5 border-t border-white/10 space-y-2.5">
+                      <h3 className="text-[14px] font-semibold text-[#ff8a3d]">
+                        {aboutConfig.philosophyHeading}
+                      </h3>
+                      {aboutConfig.philosophyParagraphs.map((para) => (
+                        <p key={para} className="text-[13.5px] sm:text-[14px] leading-[1.65] text-white/70">
+                          {para}
+                        </p>
+                      ))}
+                      <button
+                        type="button"
+                        onClick={downloadCV}
+                        className="mt-2 inline-flex items-center gap-2 bg-gradient-accent text-[#17110a] rounded-full px-5 py-2.5 text-[13px] font-semibold hover:opacity-90 transition-opacity cursor-pointer"
+                      >
+                        <span>Download CV</span>
+                        <Download className="w-3.5 h-3.5 stroke-[2.1]" />
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              {/* Bottom CTA + Signature */}
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+                <button
+                  type="button"
+                  onClick={() => setExpanded((prev) => !prev)}
+                  className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white rounded-full px-5 py-2.5 text-[13.5px] font-semibold hover:bg-gradient-accent hover:text-[#17110a] hover:border-transparent transition-colors duration-200 cursor-pointer"
+                >
+                  <span>{expanded ? 'Show Less' : 'More About Me'}</span>
+                  {expanded ? (
+                    <ChevronUp className="w-4 h-4 stroke-[2]" />
+                  ) : (
+                    <ArrowUpRight className="w-4 h-4 stroke-[2]" />
+                  )}
+                </button>
+
+                <div
+                  aria-label={profileConfig.name}
+                  className="font-[family-name:var(--font-signature)] text-[30px] sm:text-[34px] text-white/75 tracking-wide select-none pr-1"
+                >
+                  {profileConfig.name}
+                </div>
+              </div>
             </div>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
 };
-
